@@ -22,9 +22,9 @@ export default function Home() {
         <Card title="Instagram 🍃" href='https://instagram.com/caiodetz'>
           Apenas um pouco do meu dia a dia.
         </Card>
-        <Card title="Harpia Development 🍂" href='https://harpiadev.org'>
+        {/* <Card title="Harpia Development 🍂" href='https://harpiadev.org'>
           Minha empresa de desenvolvimento de software ainda está em construção.
-        </Card>
+        </Card> */}
 {/*         <Card title="Zenji - Assosiação 🥋" href='https://zenji.vercel.app'>
           A associação sem fins lucrativos de karatê da qual faço parte e apoio muito. Dá uma olhada lá, tem vários projetos legais 😃.
         </Card> */}

@@ -1,0 +1,65 @@
+{
+  "profile": {
+    "name": "Caio Detz",
+    "tagline": "Programador at Sorriso, Brasil 🇧🇷",
+    "bio": "teste de edit em prod",
+    "avatarUrl": "/perfil.png",
+    "location": "Sorriso, MT — Brasil"
+  },
+  "navigation": {
+    "showBlogLink": true,
+    "showResumeLink": true,
+    "blogLabel": "Blog",
+    "resumeLabel": "Currículo"
+  },
+  "cards": [
+    {
+      "id": "whatsapp",
+      "title": "Me envie uma mensagem 👋🏻",
+      "description": "Clique aqui e entre em contato comigo para criarmos algo juntos.",
+      "href": "https://whatsapp.caiodetz.com.br",
+      "external": true,
+      "visible": true
+    },
+    {
+      "id": "github",
+      "title": "Meu Perfil no Github 🚀",
+      "description": "Aqui, você encontra meus projetos/POCs e pode conhecer um pouco do meu trabalho.",
+      "href": "https://github.com/caiodetz",
+      "external": true,
+      "visible": true
+    },
+    {
+      "id": "instagram",
+      "title": "Instagram 🍃",
+      "description": "Apenas um pouco do meu dia a dia.",
+      "href": "https://instagram.com/caiodetz",
+      "external": true,
+      "visible": true
+    },
+    {
+      "id": "linkedin",
+      "title": "Meu Linkedin 💼",
+      "description": "Um excelente lugar para acompanhar conteúdos mais profissionais.",
+      "href": "https://linkedin.com/in/caiodetz",
+      "external": true,
+      "visible": true
+    }
+  ],
+  "projects": [],
+  "footerText": "© 2024 Caio Detz. Todos os direitos reservados.",
+  "seo": {
+    "title": "Caio Detz",
+    "description": "Programador at Sorriso, Brasil 🇧🇷",
+    "keywords": [
+      "Caio Detz",
+      "Programador",
+      "Next.Js",
+      "Desenvolvedor Web",
+      "Desenvolvedor Mobile",
+      "Sorriso",
+      "Mato-grosso"
+    ],
+    "ogImage": "https://caiodetz.com.br/perfil.webp"
+  }
+}

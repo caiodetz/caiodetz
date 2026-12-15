@@ -11,6 +11,7 @@ export interface EnvSnapshot {
   GITHUB_TOKEN?: string;
   GITHUB_REPO?: string;
   GITHUB_BRANCH?: string;
+  GITHUB_CONTENT_PATH?: string;
 }
 
 const TRACKED_ENV_KEYS: Array<keyof EnvSnapshot> = [
@@ -21,6 +22,7 @@ const TRACKED_ENV_KEYS: Array<keyof EnvSnapshot> = [
   "GITHUB_TOKEN",
   "GITHUB_REPO",
   "GITHUB_BRANCH",
+  "GITHUB_CONTENT_PATH",
 ];
 
 export function captureEnv(): EnvSnapshot {

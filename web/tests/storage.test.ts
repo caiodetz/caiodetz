@@ -45,6 +45,7 @@ describe("Storage layer, seeds, path safety, CRUD, and EROFS/overlay behavior", 
     delete process.env.GITHUB_TOKEN;
     delete process.env.GITHUB_REPO;
     delete process.env.GITHUB_BRANCH;
+    delete process.env.GITHUB_CONTENT_PATH;
     await fs.rm(OVERLAY_DIR, { recursive: true, force: true });
   });
 
@@ -400,7 +401,7 @@ describe("Storage layer, seeds, path safety, CRUD, and EROFS/overlay behavior", 
         fetchCalls.some(
           (c) =>
             c.method === "PUT" &&
-            c.url.includes("/contents/content/posts/overlay-post.mdx")
+            c.url.includes("/contents/web/content/posts/overlay-post.mdx")
         )
       ).toBe(true);
       expect(await readContentFile("posts/overlay-post.mdx")).toContain(
@@ -418,7 +419,7 @@ describe("Storage layer, seeds, path safety, CRUD, and EROFS/overlay behavior", 
           (c) =>
             c.method === "DELETE" &&
             c.url.includes(
-              "/contents/content/posts/automacao-industrial-ao-desenvolvimento-web.mdx"
+              "/contents/web/content/posts/automacao-industrial-ao-desenvolvimento-web.mdx"
             )
         )
       ).toBe(true);

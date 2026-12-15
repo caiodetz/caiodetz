@@ -6,6 +6,7 @@ export interface GitHubConfig {
   owner: string;
   repo: string;
   branch: string;
+  contentPath: string;
 }
 
 export function isGitHubSyncConfigured(): boolean {
@@ -18,6 +19,10 @@ function getGitHubConfig(): GitHubConfig {
   const token = process.env.GITHUB_TOKEN?.trim();
   const repoFull = process.env.GITHUB_REPO?.trim();
   const branch = process.env.GITHUB_BRANCH?.trim() || "main";
+  const rawContentPath =
+    process.env.GITHUB_CONTENT_PATH?.trim().replace(/^\/+|\/+$/g, "") ||
+    "web/content";
+  const contentPath = normalizeRelPath(rawContentPath);
 
   if (!token || !repoFull) {
     throw new StorageSyncError(
@@ -38,12 +43,13 @@ function getGitHubConfig(): GitHubConfig {
     owner: parts[0],
     repo: parts[1],
     branch,
+    contentPath,
   };
 }
 
 function buildContentsUrl(config: GitHubConfig, relpath: string): string {
   const normalized = normalizeRelPath(relpath);
-  const repoPath = `content/${normalized}`
+  const repoPath = `${config.contentPath}/${normalized}`
     .split("/")
     .map((segment) => encodeURIComponent(segment))
     .join("/");

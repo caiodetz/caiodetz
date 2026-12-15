@@ -1,0 +1,55 @@
+---
+title: "Da Automação Industrial ao Desenvolvimento Web com TypeScript"
+slug: "automacao-industrial-ao-desenvolvimento-web"
+summary: "Como conceitos de sistemas supervisórios SCADA, mapeamento de estados e validação determinística se aplicam diretamente a aplicações Next.js modernas."
+status: "published"
+publishedAt: "2026-03-10"
+tags:
+  - "Next.js"
+  - "TypeScript"
+  - "Automação"
+seo:
+  title: "Da Automação Industrial ao Desenvolvimento Web com TypeScript"
+  description: "Lições práticas conectando sistemas SCADA/CLP à arquitetura de aplicações web tipadas."
+---
+
+Trabalhar com **automação industrial** e desenvolvimento de interfaces **SCADA/IHM** ensina cedo a importância de estados previsíveis, contratos bem definidos e validação rigorosa antes de acionar qualquer comando.
+
+Quando migramos essa mentalidade para aplicações web com **TypeScript** e **Next.js**, os mesmos princípios continuam valendo:
+
+- **Validação na borda**: assim como um intertravamento impede que um motor opere fora de condição segura, schemas com `zod` garantem que dados inválidos nunca cheguem à camada de persistência.
+- **Persistência atômica**: gravar em arquivo temporário antes de renomear evita estados corrompidos em caso de falha no meio da operação.
+- **Observabilidade simples**: logs claros e respostas estruturadas aceleram o diagnóstico tanto no comissionamento de uma planta quanto em produção serverless.
+
+## Exemplo de Validação Tipada com Zod
+
+Abaixo está um padrão simples para validar payloads antes de gravar em disco:
+
+```ts
+import { z } from "zod";
+
+const SensorReadingSchema = z.object({
+  tag: z.string().min(1),
+  value: z.number().finite(),
+  unit: z.enum(["C", "kg", "%"]),
+  timestamp: z.string().datetime(),
+});
+
+export type SensorReading = z.infer<typeof SensorReadingSchema>;
+
+export function parseReading(payload: unknown): SensorReading {
+  return SensorReadingSchema.parse(payload);
+}
+```
+
+## Automação de Ambiente Local e Build
+
+Para validar tipos, lint e build antes de publicar qualquer alteração:
+
+```bash
+npm run lint
+npx tsc --noEmit
+npm run build
+```
+
+Manter esse ciclo curto reduz surpresas em produção e torna a evolução do projeto muito mais tranquila.

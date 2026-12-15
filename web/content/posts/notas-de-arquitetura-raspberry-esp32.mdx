@@ -1,0 +1,22 @@
+---
+title: "Notas de Arquitetura: Monitoramento com ESP32 e Docker"
+slug: "notas-de-arquitetura-raspberry-esp32"
+summary: "Rascunho técnico sobre integração entre firmware ESP32, filas leves e containers Docker em VPS."
+status: "draft"
+publishedAt: "2026-03-15"
+tags:
+  - "ESP32"
+  - "Docker"
+  - "Linux"
+seo:
+  title: "Monitoramento com ESP32 e Docker"
+  description: "Rascunho em andamento sobre telemetria local e containers."
+---
+
+Este rascunho documenta experimentos em andamento integrando **ESP32** com serviços em **Docker** rodando em VPS Linux.
+
+## Próximos tópicos a detalhar
+
+- Estratégia de reconexão e backoff exponencial no microcontrolador.
+- Healthcheck dos containers via `docker compose`.
+- Persistência de eventos sem dependência de banco externo pesado.
